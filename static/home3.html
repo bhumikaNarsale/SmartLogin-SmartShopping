@@ -1,0 +1,250 @@
+<html>
+<head>
+  <title>SmartCart - Neon Dark</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+    }
+    header {
+      background: #111;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 10px #0ff;
+    }
+   .logo {
+      font-size: 1.8rem;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      text-shadow: 0 0 5px #f0f;
+    }
+    nav ul li a:hover {
+      background: #0ff;
+      color: #000;
+      box-shadow: 0 0 15px #0ff;
+    }
+   .search-login input {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #222;
+      color: #0ff;
+    }
+    .search-login button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      background: #f0f;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px #f0f;
+    }
+    a{
+      text-decoration: none;
+      color: white;
+    }
+    a:hover{
+      box-shadow: 0 0 10px #f0f;
+    }
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #0ff, #f0f);
+      padding: 60px;
+      color: #000;
+    }
+    .banner .text h1 {
+      font-size: 2.5rem;
+      text-shadow: 0 0 5px #000;
+    }
+    .banner .text button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: #000;
+      color: #0ff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .categories {
+      display: flex;
+      justify-content: space-around;
+      background: #111;
+      padding: 40px 20px;
+    }
+    .category {
+      text-align: center;
+      width: 50%;
+    }
+    .category img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #f0f;
+    }
+    .featured {
+      padding: 50px;
+      text-align: center;
+    }
+    .featured h2 {
+      font-size: 2rem;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .product-card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 10px #f0f;
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .promo {
+      background: #0ff;
+      color: #000;
+      padding: 40px;
+      text-align: center;
+    }
+    .footer {
+      padding: 20px;
+      background: #111;
+      color: #aaa;
+      text-align: center;
+    }
+
+    .magic-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff00cc, #3333ff);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff, 0 0 30px #ff00cc;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease-in-out;
+      z-index: 1;
+    }
+
+    .magic-btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, #ffffff44 10%, transparent 60%);
+      animation: magic-shine 2s infinite linear;
+      z-index: 0;
+    }
+
+    .magic-btn:hover {
+      box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00f7, 0 0 45px #00f0ff;
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #00f0ff, #ff00f7);
+    }
+
+    @keyframes magic-shine {
+      0% { transform: rotate(0deg) translate(-50%, -50%); }
+      100% { transform: rotate(360deg) translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SmartLogin SmartShpping</div>
+    <nav>
+      <ul>
+        <li><a href="home3.html">Home</a></li>
+        <li><a href="category.html">Categories</a></li>
+        <li><a href="arival.html">New Arrivals</a></li>
+        <li><a href="sale.html">Sale</a></li>
+      </ul>
+    </nav>
+    <div class="search-login">
+      <input type="text" placeholder="Search products..." />
+      <button class="magic-btn"><a href="login.html">Login</a></button>
+      <button class="magic-btn">SignUp</button>
+    </div>
+  </header> 
+   <section class="banner">
+    <div class="text">
+      <h1>BUY MORE IN LOW COST</h1>
+      <p>Neon Collection 2025</p>
+      <button>Discover Now</button>
+    </div>
+    <img src="" alt="Banner" />
+  </section> 
+
+   <section class="categories">
+    <div class="category">
+      <img src="jacket.jpg" alt="Jackets">
+      <p>Jackets</p>
+    </div>
+    <div class="category">
+      <img src="Sneakers.jpg" alt="Sneakers" height="330">
+      <p>Sneakers</p>
+    </div>
+    <div class="category">
+      <img src="jeans.jpg" alt="Jeans">
+      <p>Jeans</p>
+    </div>
+  </section>  
+  
+  <section class="featured">
+    <h2>Trending Items</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="bags.jpg" alt="Bag">
+        <p>Leather Bag</p>
+      </div>
+      <div class="product-card">
+        <img src="watch3.jpg" alt="Watch" height="550px">
+        <p>Watch</p>
+      </div>
+      <div class="product-card">
+        <img src="wallet.jpg" alt="Wallet" height="550px">
+        <p>Wallet</p>
+      </div>
+    </div>
+  </section>  
+  <section class="promo">
+    <h2>UPTO 40% OFF</h2>
+    <p>End of Season Neon Sale</p>
+  </section> 
+   <div class="footer">
+    &copy; 2025 SmartCart. All rights reserved.
+  </div>
+</body>
+</html>

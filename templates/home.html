@@ -1,0 +1,446 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SmartCart - Neon Dark</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      background: #111;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 10px #0ff;
+      position: relative;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 25px;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      text-shadow: 0 0 5px #f0f;
+      transition: all 0.3s ease;
+    }
+    nav ul li a:hover {
+      background: #0ff;
+      color: #000;
+      box-shadow: 0 0 15px #0ff;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    .magic-btn {
+      display: inline-block;
+      padding: 8px 15px;
+      margin-left: 8px;
+      color: #fff;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff00cc, #0303be);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .magic-btn:hover {
+      box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00f7;
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #00f0ff, #ff00f7);
+    }
+     .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 90vh;
+      padding: 50px;
+      /*background: linear-gradient(135deg, rgba(0,240,255,0.4), rgba(255,0,255,0.4)), 
+              url('/static/glammer.jpg') center/cover no-repeat;*/
+      background: linear-gradient(135deg, #1a0033,#12044d, #050505, #1f036d, #050505);
+      background-blend-mode: screen;
+      position: relative;
+     }
+    .banner .text {
+      flex: 1;
+      text-align: center;
+    }
+    .banner .text h1 {
+      font-family:'orbitron',sans-serif;
+      font-size: 35px;
+      text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00f0ff; }
+      to { text-shadow: 0 0 25px #ff00ff, 0 0 50px #00f0ff; }
+    }
+    .banner .text p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+    .banner .text button {
+      margin-top: 25px;
+      padding: 14px 30px;
+      border: none;
+      background: linear-gradient(90deg, #00f0ff, #ff00ff);
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      box-shadow: 0 0 15px #00f0ff;
+      transition: 0.3s ease;
+    }
+   
+    .banner .text button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: linear-gradient(90deg, #00f0ff, #ff00ff);
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      box-shadow: 0 0 15px #00f0ff;
+    }
+    .banner .text button:hover {
+      background: #0ff;
+      color: #000;
+      box-shadow: 0 0 15px #0ff;
+    }
+    .banner .imgbox img {
+      margin-right: 100px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.7);
+      width: 350px;
+      height: 480px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .banner .imgbox img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 60px #ff00ff, 0 0 80px #00f0ff;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: space-around;
+      background: #111;
+      padding: 40px 20px;
+    }
+    .category {
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .category:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #0ff;
+    }
+    .category img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #f0f;
+    }
+    
+    /* Featured */
+    .featured {
+      padding: 60px 30px;
+      text-align: center;
+      background-color: #000;
+    }
+    .featured h2 {
+      font-size: 2.2rem;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .product-card {
+      background: #090218;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px #f0f;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px #00f0ff, 0 0 40px #ff00ff;
+    }
+    .product-card img {
+      width: 100%;
+      height: 90%;
+      border-radius: 10px;
+    }
+    p{
+      font-size: 20px;
+    }
+    .promo {
+      background:#00f0ff;
+      color: #000;
+      padding: 50px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+      animation: flicker 2s infinite alternate;
+      text-shadow: 0 0 10px #000;
+    }
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .footer {
+      padding: 20px;
+      background: #111;
+      color: #aaa;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .banner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .banner .imgbox img {
+        margin-top: 20px;
+        width: 300px;
+        height: auto;
+      }
+    }
+    .neon-particle {
+      position: absolute;
+      border-radius: 50%;
+      size: 1mm;
+      background: radial-gradient(circle, rgb(10, 163, 233), transparent);
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    #Search {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #222;
+      color: #0ff;
+    }
+    /* Dropdown Styling */
+    .search-login {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background: linear-gradient(70deg,#f0f,#0ff);
+      box-shadow: 0 0 15px #0ff;
+      border-radius: 10px;
+      padding: 15px;
+      z-index: 999;
+      min-width: 220px;
+    }
+    .dropdown .profile-card {
+      text-align: center;
+    }
+    .profile-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 2px solid #0ff;
+    }
+    .logout-btn {
+      background: #ff0044;
+      border: none;
+      padding: 8px 15px;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #logout 
+    {
+      text-decoration: none;
+      font-size: 15px;
+      color: #00f0ff;
+    }
+    #logout:hover 
+    {
+      color: #0303be;
+      background-color: #00f0ff;
+    }
+    #log 
+    {
+      text-decoration: none;
+      display: inline-block;
+      padding: 10px;
+      margin-left: 10px;
+      color: #fff;
+      background: linear-gradient(90deg, #ff00cc, #0303be);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    #log:hover 
+    {
+       box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00f7;
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #00f0ff, #ff00f7);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SmartLogin SmartShopping</div>
+    <nav>
+      <ul>
+        <li><a href="">Home</a></li>
+        <li><a href="/category">Categories</a></li>
+        <li><a href="/arrival">New Arrivals</a></li>
+        <li><a href="/sale">Sale</a></li>
+        <li>
+        <div>
+           <a href="/cart">Cart</a>
+                  <span style="color: #00f0ff; width: 10px; height: 5px; background-color:violet;">{{request.session.cart.keys|length}}</span>
+        </div>
+      </ul>
+    </nav>
+    <input type="text" id="Search" placeholder="Search products..." />
+    <div class="search-login">
+     {%if not login%}
+    <a href="/login" class="magic-btn" style="text-decoration: none;">Login</a>
+      <button class="magic-btn" id="profileBtn">My Profile</button>
+      <div id="profileDropdown" class="dropdown">
+        <div class="profile-card">
+          <img src="/static/shop.jpg" alt="Profile Picture" class="profile-img">
+          <p><b>Name:</b> {{request.session.us}}</p>
+          <p><b>Email:</b> {{request.session.email}}</p>
+          <p><b>Password:</b> {{request.session.mas_pass}}</p>
+          <p><b>Cart:</b> {{request.session.cart.keys|length}}</p>
+          <br>
+          <button class="logout-btn"><a href="/signup" id="logout">Logout</a></button><br>
+        </div>
+      </div>
+     {%else%}
+      <a href="/login" id="log">Login</a>
+    {%endif%}
+    </div>
+  </header>
+  <section class="banner">
+    <div class="text">
+      <h1>🛒SmartLogin SmartShopping</h1><br><br>
+      <h1>BUY MORE IN LOW COST</h1>
+      <p style="font-weight: bold;">Neon Collection 2025</p>
+      <button>Discover Now</button>
+    </div>
+    <div class="imgbox">
+      <img src="/static/model3.jpg" alt="banner">
+    </div>
+  </section>
+  <section class="categories">
+    <div class="category">
+      <img src="/static/jacket.jpg" alt="Jackets">
+      <p>Jackets</p>
+    </div>
+    <div class="category">
+      <img src="/static/sneakers.jpg" alt="Sneakers" height="330">
+      <p>Sneakers</p>
+    </div>
+    <div class="category">
+      <img src="/static/jeans.jpg" alt="Jeans">
+      <p>Jeans</p>
+    </div>
+  </section>
+  <section class="featured">
+    <h2>Trending Items</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="/static/bags.jpg" alt="Bag">
+        <p>Leather Bag</p>
+      </div>
+      <div class="product-card">
+        <img src="/static/watch3.jpg" alt="Watch" height="550px">
+        <p>Watch</p>
+      </div>
+      <div class="product-card">
+        <img src="/static/wallet.jpg" alt="Wallet" height="550px">
+        <p>Wallet</p>
+      </div>
+    </div>
+  </section>
+  <section class="promo">
+    <h2>UPTO 40% OFF</h2>
+    <p>End of Season Neon Sale</p>
+  </section>
+  <div class="footer">
+    &copy; 2025 SmartLogin SmartShopping. All rights reserved.
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    gsap.from("header", { y: -100, opacity: 0, duration: 1 });
+    gsap.from(".banner .text h1", { y: -50, opacity: 0, duration: 1, delay: 0.3 });
+    gsap.from(".banner .text p", { y: 20, opacity: 0, duration: 1, delay: 0.6 });
+    gsap.from(".banner .imgbox img", { x: 100, opacity: 0, duration: 1, delay: 0.8 });
+    gsap.from(".category", { opacity: 0, y: 50, duration: 1, delay: 1.2, stagger: 0.3 });
+    gsap.from(".product-card", { opacity: 0, scale: 0.8, duration: 1, delay: 1.5, stagger: 0.3 });
+    gsap.from(".promo", { opacity: 0, y: 50, duration: 1.2, delay: 2 });
+    for (let i = 0; i < 20; i++) {
+      let particle = document.createElement("div");
+      particle.className = "neon-particle";
+      particle.style.width = particle.style.height = Math.random() * 20 + 20 +20+10+ "px";
+      particle.style.left = Math.random() * window.innerWidth + "px";
+      particle.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(particle);
+      gsap.to(particle, {
+        y: "+=" + (Math.random() * 200 - 100),
+        x: "+=" + (Math.random() * 200 - 100),
+        duration: Math.random() * 5+3,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
+  </script>
+  <script>
+    const profileBtn = document.getElementById("profileBtn");
+    const profileDropdown = document.getElementById("profileDropdown");
+    if (profileBtn) {
+      profileBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        profileDropdown.style.display = profileDropdown.style.display === "block" ? "none" : "block";
+      });
+    }
+    window.addEventListener("click", (e) => {
+      if (profileDropdown && !profileDropdown.contains(e.target) && e.target !== profileBtn) {
+        profileDropdown.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

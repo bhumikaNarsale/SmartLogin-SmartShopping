@@ -1,0 +1,186 @@
+{% load cart %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Neon Pink Shop</title>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: linear-gradient(280deg, #0f0f1a, #1a0033, #33001a);
+    background-size: 600% 600%;
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px , 0 0 20px #69fffa, 0 0 30px #00f0ff;
+  }
+
+  #products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .cardBox {
+    width: 342px;
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+    margin: 25px;
+    border-radius: 25px;
+  }
+
+  .card {
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    padding: 10px;
+    box-shadow: 0 0 15px #00f0ff;
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  .card img {
+    width: 75%;
+    height: 65%;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00f0ff;
+  }
+
+  .quantity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    gap: 10px;
+  }
+
+  .quantity-btn,
+  .add-to-cart {
+    padding: 9px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00f0ff, #00f0ff);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00f0ff;
+  }
+
+  .quantity-text {
+    line-height: 32px;
+    font-size: 16px;
+    min-width: 80px;
+    text-shadow: 0 0 5px #00f0ff;
+  }
+</style>
+</head>
+<body>
+    {%include 'nav.html'%}
+  <h1>Men's Collection</h1>
+  <div id="products">
+    {% for product in products %}
+    <div class="cardBox">
+      <div class="card" id="{{ product.id }}">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+        <div class="content">
+          <p class="card-title">{{ product.name }}</p>
+          <p>₹ {{ product.price }}</p>
+          {% if product|is_in_cart:request.session.cart %}
+          <div class="quantity-controls">
+            <form action="" method="post" style="margin: 0;">
+              {% csrf_token %}
+              <input type="hidden" name="product" value="{{ product.id }}" />
+              <input type="hidden" name="remove" value="True" />
+              <input type="submit" value="-" class="quantity-btn" />
+            </form>
+            <span class="quantity-text">{{ product|cart_quantity:request.session.cart }} in cart</span>
+            <form action="" method="post" style="margin: 0;">
+              {% csrf_token %}
+              <input type="hidden" name="product" value="{{ product.id }}" />
+              <input type="submit" value="+" class="quantity-btn" />
+            </form>
+          </div>
+          {% else %}
+          <form action="#" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="product" value="{{ product.id }}" />
+            <input type="submit" class="add-to-cart" value="Add to Cart" />
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+       {% include 'footer.html' %}
+
+
+  <!-- GSAP Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    // Animate title glow pulse
+    gsap.to("h1", {
+      duration: 1,
+      repeat: -1,
+      yoyo: true,
+      textShadow: "0 0 20px #ff69b4, 0 0 40px #ff00ff, 0 0 60px #ff69b4"
+    });
+
+    // Animate product cards when page loads
+    gsap.to(".card", {
+      duration: 0.8,
+      opacity: 1,
+      scale: 1,
+      stagger: 0.15,
+      ease: "back.out(1.7)"
+    });
+
+    // Hover bounce effect on cards
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, { duration: 0.3, scale: 1.05, boxShadow: "0 0 35px #00f0ff" });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, { duration: 0.3, scale: 1, boxShadow: "0 0 15px #ff00ff" });
+      });
+    });
+
+    // Animate background shift continuously
+    gsap.to("body", {
+      backgroundPosition: "200% 50%",
+      duration: 10,
+      ease: "none",
+      repeat: -1,
+      yoyo: true
+    });
+  </script>
+    
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,49 @@
+<html>
+<head>
+    <title>Inventory</title>
+    <style>
+        a.edit{
+            color: #ff00ff;
+            text-decoration: none;
+            font-weight: bold;
+            
+        }
+        a.edit:hover{
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff66ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Inventory Status</h1>
+    {% include 'admindash.html' %}
+    <table border="1">
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Stock Quantity</th>
+            <th>Price</th>
+            <th>Supplier Name</th>
+            <th>Restock Date</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Update</th>
+        </tr>
+        {% for item in inventory %}
+        <tr>
+            <td>{{item.pid}}</td>
+            <td>{{item.pname}}</td>
+            <td>{{item.cat}}</td>
+            <td>{{item.qua}}</td>
+            <td>₹{{item.price}}</td>
+            <td>{{item.supplier}}</td>
+            <td>{{item.date}}</td>
+            <td>{{item.status}}</td>
+            <td>{{item.loc}}</td>
+            <td><a href="/update?pid={{item.pid}}&pname={{item.pname}}&cat={{item.cat}}&qua={{item.qua}}&price={{item.price}}&supplier={{item.supplier}}&date={{item.date}}&status={{item.status}}&loc={{item.loc}}"  class="edit">Update</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
