@@ -1,0 +1,116 @@
+{% load static %}
+<html>
+<head>
+  <title>Image Password Grid</title>
+  <style>
+    body {
+      background-image: url("/static/back3.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    h2{
+      margin-top: 100px;
+      color: white;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      gap: 0px;
+      justify-content: center;
+      background-image: "/static/back1.jpg";
+      
+    }
+    .img-box {
+      width: 150px;
+      height: 150px;
+      border: 2px solid #000;
+      cursor: pointer;
+    }
+    .magic-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff00cc, #0303be);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 10px #ff00cc, 0 0 20px #3333ff, 0 0 30px #ff00cc;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease-in-out;
+      z-index: 1;
+    }
+
+    .magic-btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, #ffffff44 10%, transparent 60%);
+      animation: magic-shine 2s infinite linear;
+      z-index: 0;
+    }
+
+    .magic-btn:hover {
+      box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00f7, 0 0 45px #00f0ff;
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #00f0ff, #ff00f7);
+    }
+
+    @keyframes magic-shine {
+      0% { transform: rotate(0deg) translate(-50%, -50%); }
+      100% { transform: rotate(360deg) translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <center>
+  <h2>Click 6 Images to Set Password</h2>
+  <form id="passwordForm" method="POST" >
+    {% csrf_token %}
+    <div class="container" align="center">
+    <img src="/static/img1.jpg" class="img-box" id="img1"
+      data-id="1">
+      <img src="/static/img2.jpg" class="img-box" id="img2"
+      data-id="2">
+      <img src="/static/img3.jpg" class="img-box" id="img3"
+      data-id="3">
+      <img src="/static/img4.jpg" class="img-box" id="img4"
+      data-id="4">
+      <img src="/static/img5.jpg" class="img-box" id="img5"
+      data-id="5">
+      <img src="/static/img6.jpg" class="img-box" id="img6"
+      data-id="6">
+      <img src="/static/img7.jpg" class="img-box" id="img7"
+      data-id="7">
+      <img src="/static/img8.jpg" class="img-box" id="img8"
+      data-id="8">
+      <img src="/static/img9.jpg" class="img-box" id="img9"
+      data-id="9">
+    </div>
+    <input type="hidden" name="password" id="password">
+    <br>
+    <button class="magic-btn" text="submit">Submit Password<a href="signup.html"></a></button>
+  </form>
+
+<script>
+let selectedImages = [];
+document.querySelectorAll('.img-box').forEach(img => {
+  img.addEventListener('click', () => {
+    const id = img.getAttribute('data-id');
+    if (!selectedImages.includes(id) && selectedImages.length < 6) {
+      selectedImages.push(id);
+      img.style.border = '3px solid green';
+    }
+    if (selectedImages.length === 6) {
+      document.getElementById('password').value = selectedImages.join('');
+      document.getElementById('submitBtn').disabled = false;
+    }
+  });
+});
+</script>

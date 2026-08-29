@@ -1,0 +1,285 @@
+{% include 'nav.html '%}
+{% block content %}
+<html>
+<style>
+    body {
+        background-color: #0f0f1a;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+       
+    }
+
+    .cart-container {
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        min-height: 80vh;
+
+        padding: 20px;
+        box-shadow: 0 0 25px rgba(255, 20, 147, 0.5);
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #0ff;
+        text-shadow: 0 0 10px #0ff;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table th, table td {
+        padding: 15px;
+        text-align: center;
+    }
+
+    thead {
+        background-color: rgba(255, 20, 147, 0.2);
+    }
+
+    thead th {
+        font-size: 1.1rem;
+        color: #0ff;
+        letter-spacing: 1px;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    tbody tr:hover {
+        background-color: rgba(255, 20, 147, 0.1);
+        transition: 0.3s;
+    }
+
+    img.product-img {
+        height: 80px;
+        width: 80px;
+        border-radius: 50%;
+        border: 2px solid #0ff;
+    }
+
+    tfoot th {
+        font-size: 1.2rem;
+        color: #0ff;
+        text-shadow: 0 0 5px #0ff;
+    }
+
+    .checkout-btn {
+        display: block;
+        background-color: transparent;
+        border: 2px solid #0ff;
+        color: #0ff;
+        padding: 12px;
+        width: 200px;
+        margin: 30px auto;
+        font-size: 1rem;
+        border-radius: 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .checkout-btn:hover {
+        background-color: #0ff;
+        color: #fff;
+        box-shadow: 0 0 15px #0ff;
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+        background-color: #1e1e2f;
+        margin: 10% auto;
+        padding: 20px;
+        border-radius: 15px;
+        width: 400px;
+        color: #fff;
+        box-shadow: 0 0 20px #0ff;
+    }
+
+    .modal-content h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0ff;
+    }
+
+    .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .modal-content input[type="submit"] {
+        background-color: #0ff;
+        cursor: pointer;
+        font-weight: bold;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .modal-content input[type="submit"]:hover {
+        background-color: #0ff;
+        box-shadow: 0 0 10px #0ff;
+    }
+
+    .close-btn {
+        float: right;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    
+    .delivery-form {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        margin: 30px auto;
+        max-width: 500px;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        text-align: center;
+    }
+
+    .delivery-form h2 {
+        color: #0ff;
+        text-shadow: 0 0 10px #0ff;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+
+    .delivery-form input,
+    .delivery-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1rem;
+        box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.5);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .delivery-form input:focus,
+    .delivery-form textarea:focus {
+        box-shadow: 0 0 10px #0ff;
+    }
+
+    .delivery-form button {
+        background-color: transparent;
+        border: 2px solid #0ff;
+        color: #0ff;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .delivery-form button:hover {
+        background-color: #0ff;
+        color: #000;
+        box-shadow: 0 0 15px #0ff;
+}
+
+        .footer {
+           padding: 20px;
+           background: #111;
+           color: #aaa;
+           text-align: center;
+        }
+</style>
+<body>
+<div class="cart-container">
+    <h1>🛒Your Cart</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Sno.</th>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><img src="{{ item.product.image.url }}" class="product-img"></td>
+                <td>{{ item.product.name }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.subtotal }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center; color: #0ff;">Your cart is empty</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="5">Total</th>
+                <th>₹{{ total_price }}</th>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+    {% if cart_items %}
+    <button class="checkout-btn" onclick="document.getElementById('checkoutModal').style.display='block'">
+        Check Out
+    </button>
+    {% endif %}
+</div>
+
+<!-- Modal -->
+<div id="checkoutModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="document.getElementById('checkoutModal').style.display='none'">&times;</span>
+        <h2>Checkout</h2>
+        <form method="post" class="delivery-form">
+    {% csrf_token %}
+    <h2>🚚 Delivery Information</h2>
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <textarea name="address" placeholder="Delivery Address" rows="4" required></textarea>
+    <button type="submit">Place Order<a href="success.html"></a> </button>
+</form>
+
+  
+{%endblock%}
+    </div>
+</div>
+    <div class="footer">
+    &copy; 2025 SmartLogin SmartShopping. All rights reserved.
+</div>
+</body>
+</html>
+
+

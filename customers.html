@@ -1,0 +1,58 @@
+<html>
+
+<head>
+    <title>Customers</title>
+    {% load static %}
+    <link rel="stylesheet" href="/static/style2.css">
+    <style>
+        a.edit{
+            color: #ff00ff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ffff;
+        }
+        a.edit:hover{
+            color: #ff66ff;
+            text-shadow: 0 0 10px #ff66ff;
+        }
+        a.remove{
+            color: #ff4444;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff4444;
+        }
+        a.remove:hover{
+            color: #ff6666;
+            text-shadow: 0 0 10px #ff6666;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Customers Details</h1>
+    {% include 'admindash.html' %}
+    <div class="container">
+    <table border="1" width="800">
+        <tr style="background-color:#ccc">
+            <th>Sr. No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+        {% for i in s %}
+        <tr>
+            <td>{{i.sr}}</td>
+            <td>{{i.us}}</td>
+            <td>{{i.email}}</td>
+            <td>******</td>
+            <td><a href="/settings?sr={{i.sr}}&us={{i.us}}&email={{i.email}}&password=......" class="edit">Edit</a></td>
+            <td><a href="/remove?sr={{i.sr}}" class="remove">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+
+</html>

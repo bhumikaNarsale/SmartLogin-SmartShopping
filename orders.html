@@ -1,0 +1,40 @@
+<html>
+<head>
+    <title>Orders</title>
+</head>
+
+<body>
+    <h1>Customer Orders</h1>
+    {% include 'admindash.html' %}
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Products</th>
+                <th>Total Amount</th>
+                <th>Payment Method</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Shipping Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.order_id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.products }}</td>
+                <td>₹{{ order.total_amount }}</td>
+                <td>{{ order.get_payment_method_display }}</td>
+                <td>{{ order.order_date }}</td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.shipping_address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</body>
+
+</html>
