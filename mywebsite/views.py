@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 from django.shortcuts import get_object_or_404, render, redirect
 from django.http import HttpResponse, HttpResponseRedirect
 from django.views.decorators.http import require_http_methods
@@ -289,7 +288,7 @@ def orders(request): return render(request, 'orders.html')
 def payments(request): return render(request, 'payments.html')
 def reports(request): return render(request, 'reports.html')
 def order_list(request): return render(request, 'orders.html', {'orders': Order.objects.all()})
-=======
+
 from django.shortcuts import get_object_or_404, render, redirect
 from django.http import HttpResponse, HttpResponseRedirect
 from django.views.decorators.http import require_http_methods
@@ -580,4 +579,4 @@ def orders(request): return render(request, 'orders.html')
 def payments(request): return render(request, 'payments.html')
 def reports(request): return render(request, 'reports.html')
 def order_list(request): return render(request, 'orders.html', {'orders': Order.objects.all()})
->>>>>>> 0b76cb11e621d57ea5bd5e8622b815ee5bc5fa1b
+

@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 """
 Django settings for mywebsite project.
 
@@ -129,7 +129,7 @@ STATICFILES_DIRS=[
 
 MEDIA_URL='/media/'
 MEDIA_ROOT=os.path.join(BASE_DIR,'media')
-=======
+
 """
 Django settings for mywebsite project.
 
@@ -255,9 +255,9 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 STATICFILES_DIRS=[
-    BASE_DIR,"static"
+    BASE_DIR,"static",
 ]
 
 MEDIA_URL='/media/'
 MEDIA_ROOT=os.path.join(BASE_DIR,'media')
->>>>>>> 0b76cb11e621d57ea5bd5e8622b815ee5bc5fa1b
+
