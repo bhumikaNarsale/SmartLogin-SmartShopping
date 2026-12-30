@@ -158,7 +158,11 @@ SECRET_KEY = 'django-insecure-m-%e0^g5cq6b56)6be0e7@$wl=65dyvr)lflf#d@fui%lzt_wj
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'smartlogin-smartshopping-ecommerce.onrender.com',
+    '127.0.0.1',
+    'localhost',
+]
 
 
 # Application definition
