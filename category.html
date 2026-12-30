@@ -1,0 +1,106 @@
+<html>
+<head>
+  <title>SmartCart - Categories</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #fff;
+    }
+
+    
+    .category-container {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .category-container h1 {
+      font-size: 36px;
+      color: #00f0ff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #00f0ff;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 100px;
+      padding: 20px;
+    }
+
+    .category-box {
+      background: #1a1a1a;
+      padding: 20px;
+      border: 2px solid #00f0ff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00f0ff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .category-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00f0ff;
+    }
+
+    .category-box img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .category-box h2 {
+      color: #fff;
+      font-size: 20px;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body> 
+  {% include 'nav2.html' %}
+  <div class="category-container">
+    <h1> 🔥Explore By Category</h1>
+    <div class="category-grid">
+      <div class="category-box">
+        <a href="/men">
+          <img src="/static/men.jpg" alt="Men"  height="550px" />
+          <h2>Men</h2>
+        </a>
+      </div>
+      <div class="category-box">
+        <a href="/women">
+          <img src="/static/women1.jpg" alt="Women" height="550px" />
+          <h2>Women</h2>
+        </a>
+      </div>
+      <div class="category-box">
+        <a href="/kid">
+          <img src="/static/kid2.jpg" alt="Kids"  height="550px"/>
+          <h2>Kids</h2>
+        </a>
+      </div>
+      <div class="category-box">
+        <a href="/accessories">
+          <img src="/static/accessories.jpg" alt="Accessories" />
+          <h2>Accessories</h2>
+        </a>
+      </div>
+      <div class="category-box">
+        <a href="/essential">
+          <img src="/static/home.jpg" alt="Home" />
+          <h2>Home Essentials</h2>
+        </a>
+      </div>
+      <div class="category-box">
+        <a href="/beauty">
+          <img src="/static/skincareadult.jpg" alt="skincare" height="450px" />
+          <h2>Beauty</h2>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+     {% include 'footer.html' %}
+
+</html>
